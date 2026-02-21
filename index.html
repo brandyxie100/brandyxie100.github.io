@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brandy (Wei Xie) — AI / Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Brandy (Wei Xie). AI and full-stack developer building intelligent workflows with LLMs, RAG, and modern web stacks.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero">
+      <p class="tagline">Portfolio</p>
+      <h1>Hi, I'm Brandy (Wei Xie)</h1>
+      <p>AI / Full-Stack Developer — building intelligent workflows with LLMs, RAG, and modern web stacks.</p>
+    </header>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I focus on <strong>AI-driven applications</strong> and <strong>clean architecture</strong>: domain-driven design, test-first development, and production-ready SaaS. I enjoy turning complex product requirements into maintainable systems—from LangGraph agentic pipelines to multi-tenant backends and type-safe frontends.</p>
+      <ul class="about-list">
+        <li><strong>Email:</strong> <a href="mailto:microxw@gmail.com">microxw@gmail.com</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/brandyxie100" target="_blank" rel="noopener">@brandyxie100</a></li>
+      </ul>
+    </section>
+
+    <section id="tech">
+      <h2>Tech Stack</h2>
+      <ul class="tech-grid">
+        <li><strong>Backend</strong> Python 3.11+, FastAPI, SQLAlchemy 2, Pydantic</li>
+        <li><strong>AI/ML</strong> LangChain, LangGraph, OpenAI GPT-4o, RAG, ChromaDB</li>
+        <li><strong>Frontend</strong> Next.js 14, TypeScript 5, Tailwind CSS, React</li>
+        <li><strong>Data</strong> PostgreSQL, Redis, ChromaDB, MinIO/S3</li>
+        <li><strong>DevOps</strong> Docker, GitHub Actions, AWS EC2</li>
+        <li><strong>Quality</strong> pytest, Ruff, mypy, Jest, ESLint</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+
+      <article class="project">
+        <h3><a href="https://github.com/neilzhangpro/JobFit_AI" target="_blank" rel="noopener">JobFit AI — Intelligent Resume Optimization Agent</a></h3>
+        <p class="project-meta">Role: AI Workflow owner (optimization + interview modules)</p>
+        <p>A <strong>multi-tenant SaaS</strong> that uses LLMs and RAG to help job seekers tailor resumes to specific job descriptions and prepare for interviews.</p>
+        <table class="feature-table">
+          <tr>
+            <th>Resume optimization</th>
+            <td>JD-aligned rewriting with action verbs and quantified achievements</td>
+          </tr>
+          <tr>
+            <th>ATS scoring</th>
+            <td>Compatibility score (0–100%) with category breakdown</td>
+          </tr>
+          <tr>
+            <th>Gap analysis</th>
+            <td>Missing skills vs. JD with actionable recommendations</td>
+          </tr>
+          <tr>
+            <th>Interview prep</th>
+            <td>Behavioral/technical/situational Q&A with STAR-format suggestions</td>
+          </tr>
+          <tr>
+            <th>Cover letter</th>
+            <td>Auto-generated from JD + optimized resume</td>
+          </tr>
+          <tr>
+            <th>Multi-tenant</th>
+            <td>Row-level isolation; ready for teams and organizations</td>
+          </tr>
+        </table>
+        <p><strong>Architecture:</strong> DDD with bounded contexts (Identity, Resume, Optimization, Interview, Billing). AI pipeline built with <strong>LangChain + LangGraph</strong>; strict 4-layer structure (domain → application → infrastructure → API).</p>
+        <p><strong>Tech:</strong> Python 3.11, FastAPI, Next.js 14, TypeScript, PostgreSQL, Redis, ChromaDB, MinIO, Docker, GitHub Actions.</p>
+      </article>
+    </section>
+
+    <section id="work">
+      <h2>How I Work</h2>
+      <ul class="work-list">
+        <li><strong>Test-first:</strong> Failing tests before implementation; coverage targets (e.g. ≥80% overall, ≥90% domain).</li>
+        <li><strong>Conventional commits &amp; PRs:</strong> Scoped messages, small PRs, CI + review before merge.</li>
+        <li><strong>Documentation:</strong> README, architecture docs, and contributor guides so others can onboard quickly.</li>
+      </ul>
+    </section>
+
+    <footer class="contact">
+      <h2>Contact</h2>
+      <ul class="contact-links">
+        <li><a href="mailto:microxw@gmail.com">Email</a></li>
+        <li><a href="https://github.com/brandyxie100" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </footer>
+
+    <p class="footer">Portfolio for job applications and interviews. Built with HTML &amp; CSS.</p>
+  </div>
+</body>
+</html>
