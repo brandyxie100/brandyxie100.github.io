@@ -1,111 +1,400 @@
 <!doctype html>
 <html lang="en-NZ">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wei Xie (Brandy) | Senior Software Engineer · Auckland</title>
-<meta name="description" content="Selected projects by Auckland software engineer Wei Xie: JobFit AI, Spinozah, web game physics and programming education.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wei Xie (Brandy) — Senior Software Engineer in Auckland</title>
+<meta name="description" content="Wei Xie’s engineering portfolio: AI workflows for job seekers, education software, field devices and game physics. Based in Auckland, New Zealand.">
+<meta name="theme-color" content="#0b2035">
+<meta property="og:title" content="Wei Xie — Software engineering portfolio">
+<meta property="og:description" content="From C++ mobile games to full-stack applications and AI workflows. Explore selected projects, examples and research.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2035'/%3E%3Cpath d='M8 18L16 46L23 22L30 46L38 18M37 46L56 18M38 18L56 46' fill='none' stroke='%236be3cf' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#112942;--sea:#006f69;--grey:#445c6f;--line:#ccd9da;--paper:#fafbf8}
-body{margin:0 auto;padding:0 6vw;max-width:1210px;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-a{color:var(--sea);font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}
-a:hover{color:var(--ink)}a:focus-visible{outline:3px solid var(--sea);outline-offset:5px}
-header,nav,footer,.meta,.source{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
-header{padding:23px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-header svg{width:56px;height:29px}
-.mono,.meta,.category{font:600 .76rem/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.09em;text-transform:uppercase}
-.intro{padding:62px 0 56px}.intro .mono,.category{color:var(--sea)}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(2.7rem,9vw,6rem);letter-spacing:-.02em;word-spacing:.055em;line-height:1.1;margin:10px 0 0}
-h1 span{color:var(--grey);font-weight:400;font-size:.48em;letter-spacing:normal;white-space:nowrap}
-.role{font-size:clamp(1.25rem,3vw,1.85rem);font-weight:600;line-height:1.3;letter-spacing:-.012em;margin:9px 0 20px}
-.summary{font-size:1.13rem;color:var(--grey);max-width:700px}
-.meta{padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.meta span{color:var(--grey)}
-article{display:grid;grid-template-columns:30% 1fr;gap:5%;padding:38px 0;border-bottom:1px solid var(--line);align-items:center;break-inside:avoid}
-article svg{width:100%;display:block;background:#e2efeb;border-radius:6px}
-article:nth-of-type(2) svg{background:#e6ecf5}article:nth-of-type(3) svg{background:#f5ead8}
-h3{font-size:1.8rem;line-height:1.2;letter-spacing:-.035em;margin:6px 0 12px}
-article p{max-width:670px;color:var(--grey)}
-.source{font-size:.9rem;line-height:1.5;margin-top:15px}.tools{font-weight:600}
-.more{padding:38px 0}.more h2{font-size:1.4rem;margin-bottom:15px}
-.more div{display:grid;grid-template-columns:30% 1fr;gap:5%;padding:12px 0;border-top:1px solid var(--line);color:var(--grey)}
-footer{border-top:2px solid var(--ink);padding:26px 0 50px}
-@media(max-width:720px){
-header{gap:15px}nav{gap:14px}.intro{padding:36px 0}
-article,.more div{display:block}article{padding:26px 0}
-article svg{width:148px;margin:0 0 18px}.more div span{display:block}
-.meta span{display:none}h3{font-size:1.6rem}.source{align-items:flex-start;flex-direction:column}
+:root{--navy:#0b2035;--ink:#102742;--muted:#425871;--teal:#006e68;--mint:#70ead2;--sun:#ffae76;--line:#d3dfdf;--paper:#f8faf7;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul,fieldset{margin:0;padding:0}
+h1,h2,h3{font-weight:720;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.55rem)}
+h3{font-size:clamp(1.7rem,3vw,2.35rem);margin:.65rem 0 1rem}
+a{color:var(--teal);font-weight:650;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ea782b;outline-offset:5px;border-radius:4px}
+svg{display:block;max-width:100%}
+.wrap{width:min(1140px,88%);margin:auto}
+.flex,nav,.actions,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.6rem}
+.flex{justify-content:space-between}
+.label,.number,.kicker{font:600 .76rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.105em}
+.label,.number{color:var(--teal)}
+.kicker{color:var(--mint);display:flex;align-items:center;gap:10px}
+.kicker:before,.label:before{content:"";display:inline-block;width:24px;height:2px;background:currentColor;vertical-align:middle}
+.label:before{margin-right:10px}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.skip:focus{width:auto;height:auto;clip-path:none;z-index:5;padding:1rem;background:white;top:10px;left:10px}
+.dark{background:var(--navy);color:#fff}
+.dark a{color:var(--mint)}
+.top{position:relative;overflow:hidden;background:linear-gradient(105deg,#091c31 5%,#0c2941 65%,#133a50)}
+header{position:relative;z-index:2;padding:24px 0;border-bottom:1px solid #fff2}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:53px}
+.brand span{font-size:1rem;font-weight:650;letter-spacing:.02em}
+nav{font-size:.92rem}
+nav a,.actions a{text-decoration:none}
+.dark nav a,.actions a:not(.primary){color:#f4fffc}
+nav a:hover,.actions a:not(.primary):hover{text-decoration:underline}
+.intro{position:relative;padding:clamp(60px,7vw,104px) 0 clamp(74px,8vw,118px)}
+.bio{position:relative;z-index:1;width:52%}
+h1{font-size:clamp(4rem,8.3vw,7.4rem);line-height:1.04;margin:1rem 0 .65rem;letter-spacing:-.025em;word-spacing:.06em}
+h1 span{color:var(--sun)}
+.job{font-weight:600;font-size:clamp(1.35rem,2.42vw,2rem);line-height:1.25;letter-spacing:-.025em;color:var(--mint)}
+.lead{color:#d3e4ef;max-width:490px;font-size:clamp(1.04rem,1.4vw,1.16rem);line-height:1.65;margin:1.35rem 0 1.9rem;text-wrap:pretty}
+.actions{font-size:.95rem}
+.dark .primary{display:inline-flex;gap:18px;align-items:center;border-radius:8px;background:var(--mint);color:var(--navy);padding:13px 20px;font-weight:720}
+.primary:hover{background:#acf8e5}
+.harbour{position:absolute;right:-9%;bottom:0;width:68%;max-width:none;pointer-events:none}
+.work{padding-top:clamp(54px,6vw,82px)}
+.section-head{align-items:end;padding-bottom:2rem}
+.section-head h2,.dark h2,.history h2{margin-top:.65rem}
+.section-head a{font-size:.94rem}
+article{border-top:1px solid var(--line);padding:clamp(38px,5.3vw,72px) 0;display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(32px,6vw,88px)}
+article:nth-of-type(2) .copy{order:2}
+.copy p,.history p,.library p{color:var(--muted);text-wrap:pretty}
+.copy p+p{margin-top:.9rem}
+.tags{gap:7px;list-style:none;margin:1.25rem 0}
+.tags li{font:500 .8rem/1.3 var(--mono);padding:6px 9px;background:#e7efed;border-radius:5px}
+details{border-block:1px solid var(--line);margin-bottom:1.15rem}
+summary{list-style:none;cursor:pointer;font-size:.94rem;font-weight:650;display:flex;justify-content:space-between;align-items:center;padding:.85rem 0;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:1.3rem var(--mono);color:var(--teal)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 1rem;font-size:.95rem}
+.copy>a{font-size:.94rem}
+.stage{border-radius:22px;padding:clamp(20px,3.6vw,52px);position:relative;overflow:hidden;isolation:isolate;display:grid;align-content:center;min-height:400px}
+.violet{background:linear-gradient(140deg,#e5defd,#c0b7ef)}
+.aqua{background:linear-gradient(140deg,#bde9dd,#87d8cb)}
+.stage:before,.stage:after{content:"";position:absolute;width:72%;aspect-ratio:1;border:1px solid #fff9;border-radius:50%;z-index:-1}
+.stage:before{top:-38%;right:-30%;box-shadow:0 0 0 20px #ffffff30,0 0 0 44px #ffffff35}
+.stage:after{bottom:-53%;left:-32%;box-shadow:0 0 0 18px #ffffff40,0 0 0 40px #ffffff30}
+.sample{min-width:0;border:0;border-radius:14px;background:white;box-shadow:0 18px 36px -14px #11294b40;padding:clamp(18px,2vw,28px);font-size:.95rem;line-height:1.5}
+.sample .number{font-size:.68rem;letter-spacing:.08em}
+.violet .number{color:#554790}
+.sample h4{font-size:1.16rem;line-height:1.3;letter-spacing:-.025em;margin:.45rem 0 1rem}
+.toggle{border-radius:8px;padding:4px;background:#edf1f6;display:flex;gap:4px}
+.toggle label{cursor:pointer;width:50%;padding:9px 2px;text-align:center;color:#42516a;font-weight:620;font-size:.85rem;line-height:1.3;border-radius:6px}
+.first:checked~.toggle label:first-child,.second:checked~.toggle label:last-child{background:var(--navy);color:#fff}
+.first:focus-visible~.toggle label:first-child,.second:focus-visible~.toggle label:last-child{outline:3px solid #ea782b;outline-offset:2px}
+.first:checked~.b,.second:checked~.a{display:none}
+.panel{margin-top:17px;color:#38495f;min-height:128px;font-size:.91rem}
+.panel strong{color:var(--navy);display:block;margin-bottom:4px}
+.panel p+p{margin-top:11px}
+.strip{height:36px;margin:18px 0 10px;background:repeating-linear-gradient(90deg,#e7edf1 0 2px,#f4f6f9 2px 25%);border-radius:5px;position:relative}
+.strip:before,.strip:after{content:"";position:absolute;left:0;border-radius:4px;height:14px;width:50%;background:#2d658d;top:3px}
+.strip:after{top:19px;left:25%;background:#d2683d}
+.b .strip:after{left:50%;background:#168674}
+.aqua .panel{min-height:117px}
+.pitch{border-radius:22px;overflow:hidden;background:#ffdfb2}
+.pitch svg{width:100%}
+.research{padding:clamp(48px,6vw,80px) 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,7vw,100px);align-items:center}
+.research h2{font-size:clamp(2rem,3.6vw,2.9rem);max-width:500px}
+.research p{color:#cee0ec;margin-top:1.2rem}
+.research b{color:white}
+.result{padding:1.7rem;border:1px solid #375169;border-radius:15px;background:#102b44}
+.result figcaption{font-weight:650;font-size:1.06rem;margin-bottom:1.2rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.83rem;color:#e4ebf0}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;background:#8eacc7;margin-right:7px;border-radius:3px}
+.key span+span:before{background:var(--mint)}
+.score{margin-top:1.45rem;font-size:.93rem;font-weight:600}
+.score span{font:500 .9rem var(--mono);color:var(--mint)}
+.score:last-child span{color:var(--sun)}
+.bar{background:#203e56;border-radius:4px;margin-top:8px;overflow:hidden}
+.bar:after{content:"";display:block;width:var(--val);background:#8eacc7;height:8px;border-radius:4px}
+.bar+.bar:after{background:var(--mint)}
+.history,.library{padding:clamp(52px,6vw,84px) 0}
+.history{grid-template-columns:1fr 1.5fr;align-items:start}
+.history h2{font-size:clamp(2rem,3.8vw,3rem)}
+.history h2+p{margin-top:1rem}
+.trail{list-style:none;padding-left:13px}
+.trail li{position:relative;padding:0 0 32px 30px;border-left:1px solid #afc5c6}
+.trail li:last-child{padding-bottom:0;border:0}
+.trail li:before{content:"";position:absolute;width:11px;height:11px;left:-6px;top:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 5px #dfefea}
+.trail h3{margin:.4rem 0 .6rem;font-size:1.3rem;letter-spacing:-.02em}
+.trail p,.library p{font-size:.96rem}
+.library{padding-top:0}
+.library h2{font-size:1.85rem;margin-bottom:1.5rem}
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.repos div{border-top:1px solid #a7bdbc;padding-top:1rem}
+.repos p{margin-top:.55rem}
+footer{padding:50px 0}
+footer h2{font-size:clamp(1.8rem,3.8vw,3rem);margin-bottom:12px}
+footer .actions{margin-top:12px}
+@media(max-width:950px){
+ .wrap{width:90%}.harbour{width:66%;right:-11%}.bio{width:57%}
+ .stage{padding:20px}.sample{padding:17px}.actions,nav{gap:1rem}
+ .split{gap:30px}.result{padding:1.15rem}.brand span{display:none}
 }
-@page{size:A4;margin:14mm}
+@media(max-width:760px){
+ .wrap{width:min(90%,580px)}.intro{padding:50px 0 0}.bio{width:100%}
+ .harbour{position:relative;width:119%;right:auto;margin:-4% 0 0 -10%}
+ header{padding:18px 0}nav{gap:1rem;font-size:.86rem}.brand svg{width:40px}
+ .lead{margin:1rem 0 1.5rem}.actions{gap:12px 20px}.dark .primary{padding:12px 15px;gap:10px}
+ article,.split,.repos{grid-template-columns:1fr}
+ article:nth-of-type(2) .copy{order:0}
+ .stage{min-height:0;padding:clamp(18px,7vw,42px)}.sample{padding:clamp(16px,5vw,26px)}
+ .section-head{padding-bottom:1.4rem;gap:12px}.tags{margin:1rem 0}
+ .trail{padding-left:6px}.trail li{padding-left:23px}
+ .repos{gap:1.35rem}.history h2+p{max-width:440px}.pitch{max-height:460px}
+}
+@media(max-width:420px){
+ nav{gap:12px}header.flex{gap:8px}.number,.kicker,.label{font-size:.7rem}
+ .actions{font-size:.89rem;gap:12px}.actions .primary{padding:11px 12px}
+ .stage{padding:14px}.toggle label{font-size:.8rem}.score .flex{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
-body{font:10pt/1.35 Arial;padding:0;background:white}header{padding:0 0 6pt;font-size:9pt}header svg{width:32pt}
-.intro{padding:13pt 0}h1{font-size:30pt;margin:2pt 0}.role{font-size:13pt;margin:4pt 0}.summary{font-size:10pt}
-.meta,.category,.mono{font-size:8pt}.meta{padding:6pt 0}
-article{display:grid;grid-template-columns:20% 1fr;gap:4%;padding:13pt 0}article svg{width:100%;margin:0}
-h3{font-size:14pt;margin:3pt 0}.source{display:flex;flex-direction:row;font-size:9pt;margin-top:4pt}
-.more{padding:12pt 0}.more h2{font-size:12pt;margin-bottom:4pt}.more div{display:grid;padding:5pt 0}
-footer{padding:10pt 0}a{color:var(--ink)}
+ @page{size:A4;margin:15mm}
+ body,.dark,.top{font:10.5pt/1.35 Arial;color:#102742;background:white}
+ .wrap,.bio{width:100%}.intro,.work,.research,.history,.library,footer{padding:10pt 0}
+ .harbour,header,.actions,.stage,.pitch,.result,.bar,.section-head>a,details,.skip{display:none}
+ .kicker,.lead,.job,.dark p,.dark a,.dark b,h1 span{color:#102742}
+ h1{font-size:32pt;margin:5pt 0}h2,.research h2,.history h2,.library h2{font-size:18pt}h3{font-size:14pt}
+ .job{font-size:14pt}.lead,.research h2{max-width:none}.lead,.section-head,.tags{margin:6pt 0;padding:0}
+ article,.split,.repos{display:block}article,.trail li,.repos div{break-inside:avoid;padding:10pt 0}
+ .research{break-before:page}.trail{padding:0}.trail li{border:0}.trail li:before{display:none}
+ .trail p,.library p,.copy>a,.lead{font-size:10.5pt}.tags li{padding:0 4pt 0 0;background:none}
 }
 </style>
-<header>
-<svg viewBox="0 0 56 29" aria-label="WX" role="img"><path d="M2 3L10 26L19 6L27 26L36 3M34 26L54 3M36 3L54 26" fill="none" stroke="#006f69" stroke-width="3.5" stroke-linejoin="round"/></svg>
-<nav aria-label="Contact"><a href="https://github.com/brandyxie100">GitHub</a><a href="https://www.linkedin.com/in/brandyxie/">LinkedIn</a><a href="mailto:microxw@gmail.com">Email Wei</a></nav>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+<div class="top dark" id="top">
+<header class="wrap flex">
+  <div class="brand">
+    <svg viewBox="0 0 56 29" aria-hidden="true"><path d="M2 3L10 26L19 6L27 26L36 3M34 26L54 3M36 3L54 26" fill="none" stroke="#70ead2" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <span>Brandy Xie</span>
+  </div>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
 </header>
+<div class="wrap intro">
+  <div class="bio">
+    <div class="kicker">Auckland, New Zealand</div>
+    <h1>Wei Xie<span>.</span></h1>
+    <p class="job">Senior Software Engineer</p>
+    <p class="lead">I build full-stack applications and AI tools for job seekers, teachers and small businesses. I started in mobile software, from Android browsers to games at Tencent.</p>
+    <div class="actions"><a class="primary" href="#work">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/brandyxie100">GitHub ↗</a><a href="https://www.linkedin.com/in/brandyxie/">LinkedIn ↗</a></div>
+  </div>
+  <svg class="harbour" viewBox="0 0 780 560" aria-hidden="true">
+    <defs>
+      <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ffda8b"/><stop offset=".56" stop-color="#ff956d"/><stop offset="1" stop-color="#e55b63"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop stop-color="#197783"/><stop offset="1" stop-color="#09243a"/></linearGradient>
+      <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".29" stop-color="white"/></linearGradient>
+      <mask id="edge"><rect width="780" height="560" fill="url(#fade)"/></mask>
+      <pattern id="windows" width="13" height="15" patternUnits="userSpaceOnUse"><path d="M1 3h5" stroke="#7bcbc8" opacity=".6" stroke-width="3"/></pattern>
+      <pattern id="lights" width="17" height="21" patternUnits="userSpaceOnUse"><path d="M4 4h5M4 9h5" stroke="#ffcb8a" opacity=".9" stroke-width="2"/></pattern>
+      <clipPath id="orb"><circle cx="457" cy="283" r="176"/></clipPath>
+    </defs>
+    <g mask="url(#edge)">
+      <g fill="none" stroke="#9fded7" opacity=".28">
+        <circle cx="457" cy="283" r="205" stroke-dasharray="2 6"/><circle cx="457" cy="283" r="232"/>
+        <path d="M128 373Q221 28 709 119" stroke-dasharray="5 7"/>
+      </g>
+      <circle cx="457" cy="283" r="176" fill="url(#sunset)"/>
+      <g clip-path="url(#orb)" stroke="#ffdea6" opacity=".5">
+        <path d="M269 200H398M300 205H351M554 245H675M508 249H617M273 278H649M273 298H649M273 317H649M273 335H649" stroke-width="3"/>
+        <path d="M271 352H649M275 369H649M300 385H627" stroke-width="6"/>
+      </g>
+      <g fill="#9bf4dc"><circle cx="238" cy="173" r="4"/><circle cx="646" cy="149" r="4"/><circle cx="298" cy="76" r="2"/><circle cx="551" cy="35" r="2"/>
+        <path d="M201 229l2 9 9 2-9 2-2 9-2-9-9-2 9-2zM599 65l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
+      </g>
+      <path d="M495 335q9-6 19 0 65-5 116-42l13 1 15-7 15 8 13-1q44 32 96 33v105H495Z" fill="#526782"/>
+      <path d="M92 407l94-40 61 5 49-21 101-3 120-2 122 32 74-20 68-8v112H92Z" fill="#265773"/>
+      <path d="M127 401h75v-31h28v-16h12v-44h25v36h26v-56h29v58h31v-18h17v-35h24v80h44v-76h31v-48h18v12h15v63h18v-17h28v58h30v-22h23v50h79v49H127Z" fill="#23516b"/>
+      <path d="M244 320h17v23h-17zM475 270h21v53h-21zM443 310h18v30h-18z" fill="url(#windows)"/>
+      <g fill="#102c45">
+        <path d="M399 395L410 227h8l13 168Z"/><path d="M411 225l2-148 3-14 2 162Z"/>
+        <path d="M405 181h18l-3 10h-12ZM392 203h45l-5 14-11 7h-12l-11-7zM397 200l6-7h23l6 7z"/>
+        <path d="M193 421v-22h31v-20h15v-26h31v21h19v-46h12v-8h15v8h10v33h18v-93l35-18v124h11v-25h23v35h26v-45h19v-11h18v79h18v-45h14v-21h32v28h17v-75l36 9v102h21v-21h21v-16h32v48h51v29H193Z"/>
+      </g>
+      <path d="M414 222l-4 127M343 269l36-18M557 295v71" stroke="#ffb988" stroke-width="2"/>
+      <path d="M397 209h35" stroke="#ffba7a" stroke-width="3"/>
+      <circle cx="416" cy="63" r="3" fill="#ff946d"/>
+      <path d="M294 335h25v24h-25zM351 274h19v62h-19zM564 309h22v58h-22zM447 349h21v28h-21zM642 374h20v37h-20z" fill="url(#lights)"/>
+      <path d="M243 362h24v29h-24zM510 344h23v47h-23zM354 343h19v38h-19z" fill="url(#windows)"/>
+      <path d="M102 436l111-28 66-4 52-25h37l42 21 48-14 17-1 45 26 42-17 134 13 95-26v69H102Z" fill="#0a233b"/>
+      <path d="M55 428H790V565H55Z" fill="url(#water)"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M143 436h167m10 0h22m-163 20h54m78-8h86m-109 16h69m-108 20h150m-214 24h97m266-69h91m41 13h107m-206 21h55m33 14h97m-355 35h116m35 13h71" stroke="#4fbab7" stroke-width="2" opacity=".6"/>
+        <path d="M361 433h179m-142 6h84m-59 7h110m-158 6h73m10 7h48m-105 9h63m-23 12h61m-96 12h51m-15 12h39m-67 11h24" stroke="#ffb57e" stroke-width="3"/>
+        <path d="M315 418L326 417 343 411 363 416 395 417M527 420h84M272 419h22" stroke="#ffcd94" stroke-width="2"/>
+      </g>
+      <g transform="translate(557 366)"><path d="M-45 94H45L31 106H-31Z" fill="#0b243b"/><path d="M-4 0V89H-43Q-11 42-4 0" fill="#fff2d7"/><path d="M2 23V89H38Z" fill="#72e0c6"/><path d="M-30 112H20m-32 6h29" stroke="#70ead2" stroke-width="2"/></g>
+      <g transform="translate(270 407) scale(.5)"><path d="M-45 94H45L31 106H-31Z" fill="#0b243b"/><path d="M-4 0V89H-43Z" fill="#92e6d6"/><path d="M2 23V89H38Z" fill="#fff2d7"/></g>
+      <path d="M10 540Q119 511 280 542T550 539Q645 522 782 528V562H10Z" fill="#0a2237"/>
+    </g>
+  </svg>
+</div>
+</div>
 <main>
-<div class="intro">
-<div class="mono">Engineering portfolio &nbsp; / &nbsp; Auckland, New Zealand</div>
-<h1>Wei Xie <span>/ Brandy</span></h1>
-<p class="role">Senior Software Engineer · Applied AI &amp; full-stack development</p>
-<p class="summary">I build software that helps people prepare for interviews, schedule classes and review student work. Before working on AI applications, I developed mobile games at Tencent and led technical delivery at TuYou.</p>
-</div>
-<section aria-labelledby="work">
-<h2 class="meta" id="work">Selected work <span>01 — 03</span></h2>
-<article>
-<svg viewBox="0 0 300 210" aria-hidden="true" fill="none" stroke="#006f69" stroke-width="3" stroke-linejoin="round">
-<rect x="44" y="32" width="111" height="143" rx="6" fill="#fafbf8"/>
-<circle cx="75" cy="63" r="12" fill="#99d5c8"/><path d="M96 59H135 M96 68H120 M63 99H133 M63 113H120 M63 139H98"/>
-<path d="M137 78H237Q255 78 255 96V142Q255 160 237 160H178L150 180V160H137Q119 160 119 142V96Q119 78 137 78Z" fill="#006f69"/>
-<path d="M165 118L181 134L211 104" stroke="#fafbf8" stroke-width="6"/>
-</svg>
-<div>
-<div class="category">01 / AI workflow owner</div>
-<h3>JobFit AI</h3>
-<p>I owned the CV optimisation and interview workflows. Candidates can compare a CV with a job description, see which skills are missing and practise technical and behavioural questions tailored to the role. I used LangGraph to organise the steps and retrieval to bring relevant context into the prompts.</p>
-<div class="source"><span class="tools">Python · FastAPI · LangGraph · ChromaDB</span><a href="https://brandyxie100.github.io/">Project overview ↗</a></div>
-</div>
-</article>
-<article>
-<svg viewBox="0 0 300 210" aria-hidden="true" fill="none" stroke="#294a74" stroke-width="3" stroke-linecap="round">
-<rect x="54" y="40" width="192" height="135" rx="9" fill="#fafbf8"/><path d="M54 75H246M95 28V50M205 28V50"/>
-<path d="M72 100H225M72 125H225M72 150H225" stroke="#c7d5e7"/>
-<path d="M78 100H136 M116 125H178 M173 150H220" stroke-width="12"/><circle cx="218" cy="104" r="21" fill="#b6d5ef"/><path d="M208 103L215 110L228 97"/>
-</svg>
-<div>
-<div class="category">02 / Full-stack developer</div>
-<h3>Spinozah Education Centre</h3>
-<p>I built a platform that checks recurring classes for teacher scheduling conflicts, tracks attendance and generates PDF invoices. Teachers can also review essays with AI assistance. My project evaluation traced all 15 sampled requirements to code and tests, including checks that keep each tenant’s records separate.</p>
-<div class="source"><span class="tools">Next.js · TypeScript · FastAPI · PostgreSQL</span><a href="https://github.com/brandyxie100/Spinozah_Educational_Administration_System">Repository ↗</a></div>
-</div>
-</article>
-<article>
-<svg viewBox="0 0 300 210" aria-hidden="true" stroke="#975425" fill="none" stroke-width="3">
-<rect x="35" y="34" width="230" height="142" rx="5"/><circle cx="150" cy="105" r="33"/><path d="M150 34V176M35 71H74V139H35M265 71H226V139H265"/>
-<path d="M67 137Q111 17 219 99" stroke-dasharray="6 6"/><circle cx="67" cy="137" r="10" fill="#fffaf1"/><circle cx="219" cy="99" r="15" fill="#975425"/>
-</svg>
-<div>
-<div class="category">03 / Game engineering</div>
-<h3>Happy Little Game</h3>
-<p>This browser football game pairs Cocos2d-JS with Box2D to simulate movement and collisions. It reflects my interest in real-time systems, from optimising mobile games in C++ and JavaScript at Tencent to investigating faults reported by players at TuYou.</p>
-<div class="source"><span class="tools">JavaScript · Cocos2d-JS · Box2D</span><a href="https://github.com/brandyxie100/HappyLittleGame-SoccerGame">Repository ↗</a></div>
-</div>
-</article>
+<section id="work" class="work wrap" aria-labelledby="projects">
+  <div class="flex section-head">
+    <div><div class="label">Project portfolio</div><h2 id="projects">Selected work</h2></div>
+    <a href="#more">More on GitHub ↓</a>
+  </div>
+  <article>
+    <div class="copy">
+      <div class="number">01 / AI workflow owner</div>
+      <h3>JobFit AI</h3>
+      <p>Job seekers often have the right experience but describe it in different language from the job ad. I built the CV optimisation and interview workflows that help candidates find relevant examples and practise explaining them.</p>
+      <p>First, the candidate sees where their CV matches the role and which skills are missing. They can then rehearse questions about the same experience, with prompts for the situation, task, action and result.</p>
+      <ul class="tags"><li>Python</li><li>LangGraph</li><li>LangChain</li><li>FastAPI</li><li>ChromaDB</li></ul>
+      <details><summary>How the AI workflow fits together</summary>
+        <p>I used LangGraph to organise the steps and retrieval to supply relevant context to the language model. The product separates CV optimisation from interview preparation, so each workflow can produce a different kind of feedback from the same job description.</p>
+      </details>
+      <a href="https://brandyxie100.github.io/">Read the project overview ↗</a>
+    </div>
+    <div class="stage violet">
+      <fieldset class="sample">
+        <legend class="sr">Example of JobFit AI feedback</legend>
+        <div class="number">JobFit AI · Worked example</div>
+        <h4>Backend engineer</h4>
+        <input class="sr first" id="match" name="jobfit" type="radio" checked>
+        <input class="sr second" id="practice" name="jobfit" type="radio">
+        <div class="toggle"><label for="match">CV match</label><label for="practice">Interview prep</label></div>
+        <div class="panel a">
+          <p><strong>Role requirement</strong>Diagnose issues on remote devices.</p>
+          <p><strong>Relevant CV evidence</strong>Built a service that collects device heartbeats and logs for support teams.</p>
+        </div>
+        <div class="panel b">
+          <p><strong>Practice question</strong>A device stops reporting. How would you tell a network outage from an app failure?</p>
+          <p><strong>Follow-up</strong>Which signal would you check first, and why?</p>
+        </div>
+      </fieldset>
+    </div>
+  </article>
+  <article>
+    <div class="copy">
+      <div class="number">02 / Full-stack developer</div>
+      <h3>Spinozah Education Centre</h3>
+      <p>A timetable can look fine this week and still double-book a teacher next month. I built a platform for an Auckland education centre that checks recurring classes for conflicts, tracks attendance and generates PDF invoices.</p>
+      <p>I also connected AI tools for essay feedback and lesson planning. In my project evaluation, I traced all 15 sampled requirements to implementations and tests.</p>
+      <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>OpenAI API</li></ul>
+      <details><summary>What I tested beyond the timetable</summary>
+        <p>The interface serves staff and parents with different permissions. My evaluation covered role checks, parent access, attendance rules and data separation between organisations, as well as saving AI analysis results.</p>
+      </details>
+      <a href="https://github.com/brandyxie100/Spinozah_Educational_Administration_System">View the education project on GitHub ↗</a>
+    </div>
+    <div class="stage aqua">
+      <fieldset class="sample">
+        <legend class="sr">Example of a teacher scheduling conflict</legend>
+        <div class="number">Timetable · Worked example</div>
+        <h4>One teacher, two classes</h4>
+        <input class="sr first" id="early" name="schedule" type="radio" checked>
+        <input class="sr second" id="late" name="schedule" type="radio">
+        <div class="toggle"><label for="early">Start at 4:30</label><label for="late">Start at 5:00</label></div>
+        <div class="panel a">
+          <div class="strip" aria-hidden="true"></div>
+          <strong>30-minute overlap</strong>Maths runs 4–5 pm. Starting science at 4:30 pm puts the teacher in two rooms at once.
+        </div>
+        <div class="panel b">
+          <div class="strip" aria-hidden="true"></div>
+          <strong>No overlap</strong>Maths runs 4–5 pm. Science now runs 5–6 pm, after the first class ends.
+        </div>
+      </fieldset>
+    </div>
+  </article>
+  <article>
+    <div class="copy">
+      <div class="number">03 / Game engineering</div>
+      <h3>Happy Little Game</h3>
+      <p>What makes a virtual football feel convincing? The ball has to respond to a kick, change direction on contact and stay in step with the picture on screen.</p>
+      <p>This browser project pairs Cocos2d-JS with Box2D for movement and collisions. It draws on a challenge I worked on in mobile games at Tencent: keeping play responsive on a limited frame budget.</p>
+      <ul class="tags"><li>JavaScript</li><li>Cocos2d-JS</li><li>Box2D</li></ul>
+      <details><summary>Why separate physics from drawing?</summary>
+        <p>Physics determines where a ball goes after contact. Rendering shows that position to the player. When a shot appears to jump, I want to check those two stages independently: did the simulation produce a surprising position, or did the screen miss an update?</p>
+      </details>
+      <a href="https://github.com/brandyxie100/HappyLittleGame-SoccerGame">View the game on GitHub ↗</a>
+    </div>
+    <figure class="pitch">
+      <svg viewBox="0 0 480 390" role="img" aria-label="Illustration of a football shot rebounding off the edge of a game pitch">
+        <defs>
+          <pattern id="grass" width="84" height="300" patternUnits="userSpaceOnUse"><rect width="84" height="300" fill="#137969"/><rect width="42" height="300" fill="#168876"/></pattern>
+          <g id="player"><ellipse rx="14" ry="12" cy="5" fill="#0d3e4e"/><circle r="13" fill="currentColor" stroke="white" stroke-width="2.5"/></g>
+        </defs>
+        <circle cx="66" cy="44" r="160" fill="#ffbe85"/><circle cx="464" cy="384" r="139" fill="#f7ae78"/>
+        <g transform="rotate(-10 240 195)">
+          <rect x="43" y="72" width="394" height="266" rx="17" fill="#122f42"/>
+          <rect x="43" y="59" width="394" height="266" rx="17" fill="url(#grass)" stroke="#122f42" stroke-width="5"/>
+          <g fill="none" stroke="#caf0cc" stroke-width="2">
+            <rect x="61" y="76" width="358" height="232" rx="3"/><path d="M240 76V308M61 130H120V254H61M419 130H360V254H419"/>
+            <circle cx="240" cy="192" r="46"/><circle cx="240" cy="192" r="3"/>
+          </g>
+          <g color="#ff935f"><use href="#player" x="108" y="200"/><use href="#player" x="209" y="134"/><use href="#player" x="177" y="246"/></g>
+          <g color="#4166b0"><use href="#player" x="392" y="199"/><use href="#player" x="280" y="172"/><use href="#player" x="294" y="274"/></g>
+          <path d="M194 245L313 78 394 170" fill="none" stroke="#fff0a5" stroke-width="4" stroke-dasharray="7 7"/>
+          <g stroke="#fff0a5" stroke-width="4"><path d="M299 59l-9-14M315 55V37M330 59l10-15"/></g>
+          <circle cx="313" cy="78" r="17" fill="#fff9df" stroke="#0b2035" stroke-width="2"/>
+          <path d="M313 69l9 6-4 10h-10l-4-10Z" fill="#0b2035"/>
+        </g>
+      </svg>
+    </figure>
+  </article>
 </section>
-<section class="more">
-<h2>More on GitHub</h2>
-<div><a href="https://github.com/brandyxie100/AI-PoweredCVPrime">AI-PoweredCVPrime ↗</a><span>A Python project exploring AI-assisted CV analysis.</span></div>
-<div><a href="https://github.com/brandyxie100/PythonProj">PythonProj ↗</a><span>Hands-on programming projects for children learning about AI.</span></div>
-<div><a href="https://github.com/brandyxie100/AI_LLM">AI_LLM ↗</a><span>Python materials introducing younger learners to language models.</span></div>
+<section class="dark research" id="research" aria-labelledby="question">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Master’s research · ReqHarness</div>
+      <h2 id="question">Can a more complete draft be less accurate?</h2>
+      <p>I built a LangGraph prototype that turns change requests into draft software requirements. Each draft goes to a person for review. The agent cannot change customer code or deploy anything.</p>
+      <p>On 24 synthetic cases, a self-critique step captured more requirements but introduced more errors. <b>I measured completeness and correctness separately</b> so one improvement couldn’t hide the other.</p>
+      <p>On 10 cases derived from real requests, both scores fell to zero. That result changed what I’d tackle next: preserving the source of each requirement and flagging conflicting instructions for a person to resolve.</p>
+    </div>
+    <figure class="result">
+      <figcaption>Draft quality · Scores out of 1</figcaption>
+      <div class="key"><span>Without critique</span><span>With critique</span></div>
+      <div class="score">
+        <div class="flex">Completeness <span>0.53 → 0.89</span></div>
+        <div class="bar" style="--val:53%"></div><div class="bar" style="--val:89%"></div>
+      </div>
+      <div class="score">
+        <div class="flex">Correctness <span>0.83 → 0.72</span></div>
+        <div class="bar" style="--val:83%"></div><div class="bar" style="--val:72%"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="wrap split history" id="journey" aria-labelledby="experience">
+  <div>
+    <div class="label">Experience</div>
+    <h2 id="experience">From mobile games to applied AI</h2>
+    <p>Early in my career I worked on making web pages load faster on a phone. Today I’m just as interested in the moments when software gets in someone’s way, whether it’s a missing device signal or an inaccurate AI suggestion.</p>
+  </div>
+  <ol class="trail">
+    <li><div class="number">2026 · Auckland</div><h3>Brunton &amp; Spinozah</h3>
+      <p>During my Brunton internship I worked on offline ordering and built an Android monitoring app, a service for device logs and a dashboard for support staff. At Spinozah I teach Python and AI alongside my work on the education platform.</p></li>
+    <li><div class="number">2017 – 2025</div><h3>TuYou &amp; Happy Studio</h3>
+      <p>I designed application frameworks for mobile and WeChat games, investigated issues reported by players and helped train engineers. At Happy Studio I coordinated version planning and release quality.</p></li>
+    <li><div class="number">2011 – 2017</div><h3>Tencent</h3>
+      <p>I developed and optimised the mobile version of <em>Happy Landlord</em> for WeChat and the App Store, and worked on features and performance for <em>Everyday Love Elimination</em>.</p></li>
+    <li><div class="number">2007 – 2011</div><h3>Yulong</h3>
+      <p>I worked in C++ and Java on the browser for the company’s first Android smartphone. I improved page loading and fixed kernel-level faults.</p></li>
+  </ol>
+</section>
+<section class="wrap library" id="more" aria-labelledby="repos">
+  <h2 id="repos">More on GitHub</h2>
+  <div class="repos">
+    <div><a href="https://github.com/brandyxie100/AI-PoweredCVPrime">AI-PoweredCVPrime ↗</a><p>A Python project exploring AI-assisted CV analysis.</p></div>
+    <div><a href="https://github.com/brandyxie100/PythonProj">PythonProj ↗</a><p>Hands-on programming projects for children learning about AI.</p></div>
+    <div><a href="https://github.com/brandyxie100/AI_LLM">AI_LLM ↗</a><p>Python materials introducing younger learners to language models.</p></div>
+  </div>
 </section>
 </main>
-<footer><strong>Wei Xie · Auckland, New Zealand</strong><a href="mailto:microxw@gmail.com">microxw@gmail.com</a></footer>
+<footer class="dark" id="contact">
+  <div class="wrap flex">
+    <div><h2>Let’s talk.</h2><a href="mailto:microxw@gmail.com">microxw@gmail.com</a></div>
+    <div class="actions"><a href="https://www.linkedin.com/in/brandyxie/">LinkedIn ↗</a><a href="https://github.com/brandyxie100">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
 </html>
